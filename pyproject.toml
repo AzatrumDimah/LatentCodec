@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "latentcodec"
+version = "0.1.0"
+description = "Encode images to latent space and decode them back using Stable Diffusion VAEs"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "diffusers>=0.21",
+    "transformers>=4.30",
+    "accelerate>=0.20",
+    "numpy>=1.23",
+    "pillow>=9.0",
+    "scikit-image>=0.19",
+    "lpips>=0.1.4",
+    "image-quality>=1.2.7",
+    "pyiqa>=0.1.10",
+    "pandas>=1.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["latentcodec*"]
